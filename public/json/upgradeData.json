@@ -518,5 +518,25 @@
 "uxx4":"Giant Condor",
 "uxx5":"Pouakai",
 "Paragon":""
+},
+{
+"id":27,
+"monkeyname":"Bloonscrapper",
+"u1xx":"Suckier",
+"u2xx":"Heavy Duty Suction",
+"u3xx":"Xenofitted Bloonchipper",
+"u4xx":"Super Warp Funnel",
+"u5xx":"Omni-Scrapper",
+"ux1x":"Wider Maw",
+"ux2x":"Metal Muncher",
+"ux3x":"Scrap Chomper",
+"ux4x":"Scrap Belcher",
+"ux5x":"Molten Maw",
+"uxx1":"Long Range Suck",
+"uxx2":"Larger Capacity",
+"uxx3":"All-Terrain Vac",
+"uxx4":"Red-Activated Grind Engine",
+"uxx5":"Roving Instrument of Termination",
+"Paragon":""
 }
 ]

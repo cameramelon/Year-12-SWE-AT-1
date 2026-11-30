@@ -53,6 +53,8 @@ textarea {
     text-align: center;
     font-size: 24px;
 
+    font-weight: bold;
+
     padding: 0;
     margin-top: 0.5rem;
 
@@ -78,7 +80,7 @@ textarea {
 
 .hints {
     margin-inline: auto;
-    width: 24rem;
+    width: 27rem;
     text-align: center;
 
     margin-top: 0.5rem;
@@ -92,6 +94,12 @@ textarea {
     box-shadow:
         0 10px 20px rgba(0, 0, 0, 0.19),
         0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.buttonarea {
+    text-align: center;
+
+    margin-bottom: 2rem;
 }
 
 button {

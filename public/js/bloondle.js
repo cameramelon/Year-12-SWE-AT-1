@@ -19,6 +19,8 @@ function appendData(data) {
         },
     );
 
+    setHints();
+
     // console.log(dict);
 }
 
@@ -29,11 +31,79 @@ if ("serviceWorker" in navigator) {
 }
 
 
-const round = getRandomInt(21, 99);
+let round = 0;
+const threshold = getRandomInt(1, 4);
+
+if (threshold == 1) {
+    round = getRandomInt(21, 39);
+}
+if (threshold == 2) {
+    round = getRandomInt(41, 59);
+}
+if (threshold == 3) {
+    round = getRandomInt(61, 79);
+}
+if (threshold == 4) {
+    round = getRandomInt(81, 99);
+}
+
 console.log(round);
 
 let hintcount = 0;
 
+const hinttext = ["", "", "", "", ""]
+
+
+function setHints() {
+    const hints = dict[round].split("-");
+
+    const bloons = hints[0].split(",");
+    const uniqueBloons = [...new Set(bloons)];
+    const bloonNumbers = hints[4].split(",");
+
+    hinttext[0] = "There are ";
+    uniqueBloons.forEach((bloon) => {
+        hinttext[0] += `${bloon}s`;
+
+        if (uniqueBloons.indexOf(bloon) < uniqueBloons.length - 2) {
+            hinttext[0] += `, `;
+        }
+        if (uniqueBloons.indexOf(bloon) == uniqueBloons.length - 2) {
+            hinttext[0] += ` and `;
+        }
+        if (uniqueBloons.indexOf(bloon) == uniqueBloons.length - 1) {
+            hinttext[0] += `.`;
+        }
+    });
+
+    // Hint 2 - Round Time
+    hinttext[1] = `This round lasts for ${hints[1]} seconds.`;
+
+    // Hint 3 - RBE
+    hinttext[2] = `This round contains ${hints[2]} RBE.`;
+
+    // Hint 4 - Cash
+    hinttext[3] = `When this round starts, you will have $${hints[3]}.`
+
+    // Hint 5 - Exact Bloon Groups
+    let index = 0;
+
+    hinttext[4] = `This round spawns `
+    bloonNumbers.forEach((number) => {
+        index += 1;
+        hinttext[4] += `${number} ${bloons[index - 1]}`;
+        if (number > 1) {
+            hinttext[4] += `s`;
+        }
+
+        if (index <= bloonNumbers.length - 1) {
+            hinttext[4] += `, then `;
+        }
+        if (index == bloonNumbers.length) {
+            hinttext[4] += `.`;
+        }
+    });
+}
 
 function revealHint(id) {
     const hint1 = document.getElementById("hint1");
@@ -42,105 +112,31 @@ function revealHint(id) {
     const hint4 = document.getElementById("hint4");
     const hint5 = document.getElementById("hint5");
 
-    const hints = dict[round].split("-");
+    const hints = [hint1, hint2, hint3, hint4, hint5];
 
-    const bloons = hints[0].split(",");
-    const uniqueBloons = [...new Set(bloons)];
-    const bloonNumbers = hints[4].split(",");
-
-    if (id == 1) {  // Bloon types present
-        hint1.innerHTML = "There are ";
-        uniqueBloons.forEach((bloon) => {
-            hint1.innerHTML += `${bloon}s`;
-
-            if (uniqueBloons.indexOf(bloon) < uniqueBloons.length - 2) {
-                hint1.innerHTML += `, `;
-            }
-            if (uniqueBloons.indexOf(bloon) == uniqueBloons.length - 2) {
-                hint1.innerHTML += ` and `;
-            }
-            if (uniqueBloons.indexOf(bloon) == uniqueBloons.length - 1) {
-                hint1.innerHTML += `.`;
-            }
-        });
+    if (id <= 5) {
+        hints[id - 1].innerHTML = hinttext[id - 1];
+        hintcount += 1;
     }
-
-    if (id == 2) {  // Round time
-        hint2.innerHTML = `This round lasts for ${hints[1]} seconds.`;
-    }
-
-    if (id == 3) {  // RBE
-        hint3.innerHTML = `This round contains ${hints[2]} RBE.`;
-    }
-
-    if (id == 4) {  // Cash
-        hint4.innerHTML = `When this round starts, you will have $${hints[3]}.`
-    }
-
-    if (id == 5) {  // Bloon Groups
-        let index = 0;
-
-        hint5.innerHTML = `This round spawns `
-        bloonNumbers.forEach((number) => {
-            index += 1;
-            hint5.innerHTML += `${number} ${bloons[index - 1]}s`;
-
-            if (index < bloonNumbers.length - 1) {
-                hint5.innerHTML += `, `;
-            }
-            if (index == bloonNumbers.length - 1) {
-                hint5.innerHTML += ` and `;
-            }
-            if (index == bloonNumbers.length) {
-                hint5.innerHTML += `.`;
-            }
-        });
-    }
-
-    hintcount += 1;
 }
 
-const button1 = document.getElementById("button1");
-const button2 = document.getElementById("button2");
-const button3 = document.getElementById("button3");
-const button4 = document.getElementById("button4");
-const button5 = document.getElementById("button5");
+function check() {
+    const hint1 = document.getElementById("hint1");
+    const input = document.getElementById("input");
 
-const buttons = [button1, button2, button3, button4, button5];
-
-function func() {
-    buttons.forEach((button) => {
-        if (buttons.indexOf(button) == hintcount) {
-            button.style = "visibility: visible;";
-        }
-        else {
-            button.style = "visibility: hidden;";
-        }
-    })
+    if (input.value == round) {
+        hint1.innerHTML = "you won yippee this is a placeholder";
+    }
 }
 
-button1.addEventListener('click', () => {
-    revealHint(1);
-});
+const intervalId = setInterval(check, 1);
 
-button2.addEventListener('click', () => {
-    revealHint(2);
-});
+const button = document.getElementById("button");
 
-button3.addEventListener('click', () => {
-    revealHint(3);
-});
-
-button4.addEventListener('click', () => {
-    revealHint(4);
-});
-
-button5.addEventListener('click', () => {
-    revealHint(5);
+button.addEventListener('click', () => {
+    revealHint(hintcount + 1);
 });
 
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-const intervalId = setInterval(func, 1);
