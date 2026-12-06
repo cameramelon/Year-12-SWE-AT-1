@@ -1,6 +1,8 @@
+-- database: data_source.db
 
 -- this was from the original database
-database: data_source.db
+-- database: data_source.db
+
 CREATE TABLE extension(extID INTEGER NOT NULL PRIMARY KEY,name TEXT NOT NULL, hyperlink TEXT NOT NULL,about TEXT NOT NULL,image TEXT NOT NULL,language TEXT NOT NULL);
 
 INSERT INTO extension(extID,name,hyperlink,about,image,language) VALUES (1,"Live Server","https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer","Launch a development local Server with live reload feature for static & dynamic pages","https://ritwickdey.gallerycdn.vsassets.io/extensions/ritwickdey/liveserver/5.7.9/1736542717282/Microsoft.VisualStudio.Services.Icons.Default","HTML CSS JS");
@@ -9,7 +11,14 @@ INSERT INTO extension(extID,name,hyperlink,about,image,language) VALUES (3,"Star
 INSERT INTO extension(extID,name,hyperlink,about,image,language) VALUES (4,"SQLite3 Editor","https://marketplace.visualstudio.com/items?itemName=yy0931.vscode-sqlite3-editor","Edit SQLite3 files like you would in spreadsheet applications.","https://yy0931.gallerycdn.vsassets.io/extensions/yy0931/vscode-sqlite3-editor/1.0.85/1690893830873/Microsoft.VisualStudio.Services.Icons.Default","SQL");
 
 -- my changes
-ALTER TABLE extension RENAME TO cards;
+DROP TABLE extension;
+
+
+DROP TABLE cards;
+CREATE TABLE cards(extID INTEGER NOT NULL PRIMARY KEY, name TEXT NOT NULL, hyperlink TEXT NOT NULL, about TEXT NOT NULL, image TEXT NOT NULL, alt TEXT NOT NULL, buttontext TEXT NOT NULL);
+
+INSERT INTO cards(extID, name, hyperlink, about, image, alt, buttontext) VALUES (1, "Bloondle", "html/bloondle.html", "Complete a series of Bloons-related daily puzzles! Guess monkeys, rounds, and maps!", "../images/bloondle.png", "Bloondle Icon", "Play");
+INSERT INTO cards(extID, name, hyperlink, about, image, alt, buttontext) VALUES (2, "The Upgrade Quiz", "html/upgradequiz.html", "Can you name every monkey upgrade in the game? Test yourself!", "../images/upgradequiz.png", "Upgrade Quiz Icon", "Play");
 
 -- queries to populate data required for the Upgrades Quiz
 DROP TABLE upgrades;
@@ -65,7 +74,7 @@ CREATE TABLE upgrades(
 
 
 -- data for bloondle (rounds) (100 different rounds I have to populate YIPPEE!!!!!!)
-DROP TABLE bloondlerounds();
+DROP TABLE bloondlerounds;
 CREATE TABLE bloondlerounds(
     id INTEGER NOT NULL PRIMARY KEY,
     hint1 TEXT NOT NULL,
@@ -103,7 +112,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (39, "B
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (41, "Black,Zebra", 46.2, 2040, 16771, "60,60");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (42, "Regrow Rainbow,Camo Rainbow", 11.6, 517, 18952, "6,5");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (43, "Rainbow, Ceramic", 9.26, 1198, 19611, "10,7");
-INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (44, "Zebra,Zebra,Zebra,Zebra,Zebra" 23.67, 1150, 20899, "10,10,10,10,10");
+INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (44, "Zebra,Zebra,Zebra,Zebra,Zebra", 23.67, 1150, 20899, "10,10,10,10,10");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (45, "Rainbow,Camo Purple,Pink,Fortified Lead", 53.1, 2289, 22183, "25,10,180,4");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (46, "Fortified Ceramic", 7, 684, 24605, "6");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (47, "Ceramic,Camo Pink", 24.65, 1598, 25321, "12,70");
@@ -160,3 +169,12 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (97, "F
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (98, "Fortified BFB,Fortified ZOMG", 30, 327456, 164893.1, "30,8");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (99, "MOAB,Fortified DDT", 12, 47424, 174546.9, "60,9");
 --INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (100);
+
+
+DROP TABLE upgradeleaderboard;
+
+CREATE TABLE upgradeleaderboard (
+    id INTEGER NOT NULL PRIMARY KEY,
+    username TEXT NOT NULL,
+    score INTEGER NOT NULL
+);

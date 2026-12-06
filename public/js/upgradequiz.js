@@ -1,4 +1,5 @@
 let result = "";
+
 fetch("../json/upgradeData.json")
     .then(function (response) {
         return response.json();
@@ -48,11 +49,12 @@ if ("serviceWorker" in navigator) {
 
 // actual code starts here :)
 const dict = {1: [""], 2: [""], 3: [""], 4: [""], 5: [""], 6: [""], 7: [""], 8: [""], 9: [""], 10: [""], 11: [""], 12: [""], 13: [""], 14: [""], 15: [""], 16: [""], 17: [""], 18: [""], 19: [""], 20: [""], 21: [""], 22: [""], 23: [""], 24: [""], 25: [""], 26: [""], 27:[""]};
+
 let time = 0;
 let count = 0;
-let timer;
+let timer = 0;
 
-let target = 404;
+let target = 419;
 
 
 function func() {
@@ -88,10 +90,14 @@ function func() {
         const finalTimeText = document.getElementById("finalTimer");
         const upgradeTimeText = document.getElementById("upgradeTime");
 
-        winscreen.style = "visibility: visible; transition: 0.4s;"
+        timer = time;
 
+        winscreen.style = "animation: fadeIn 0.4s ease-out forwards; pointer-events: auto;"
         finalTimeText.innerHTML = `Final Time: ${timeFormat(time)}`;
         upgradeTimeText.innerHTML = `Time: ${timeFormat(time / target)}/upgrade`;
+
+        const overlay = document.getElementById("overlay");
+        overlay.style = "opacity: 0.5;"
     }
 }
 
@@ -107,6 +113,29 @@ function timeFormat(time) {
         return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
     }
 }
+
+document.getElementById("submitTime").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const score = document.getElementById("score");
+    score.value = timer;
+
+    const formData = new URLSearchParams(new FormData(this));
+
+    const response = await fetch("/submit", {
+        method: "POST",
+        body: formData
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Server returned an error:", response.status, errorText);
+        return;
+    }
+
+    const result = await response.json();
+    this.reset();
+});
 
 
 const intervalId = setInterval(func, 1);

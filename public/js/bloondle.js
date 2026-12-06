@@ -126,7 +126,16 @@ function check() {
 
     if (input.value == round) {
         hint1.innerHTML = "you won yippee this is a placeholder";
+        brightness(60);
     }
+}
+
+function brightness(brightness) {
+    const elements = document.querySelectorAll('*:not(.exclusion)');
+
+    elements.forEach(el => {
+        el.style = `filter: brightness(${brightness}%);`;
+    });
 }
 
 const intervalId = setInterval(check, 1);

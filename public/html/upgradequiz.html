@@ -14,22 +14,36 @@
         <link rel="icon" type="image/x-icon" href="../images/favicon.png" />
     </head>
     <body>
+        <div class="overlay" id="overlay"></div>
         <main>
             <nav>
                 <h1 id="title">THE UPGRADE QUIZ</h1>
                 <h3>Can you name every upgrade?</h3>
             </nav>
+
             <div class="textbox">
+                <button type="button" id="infobutton" class="infobutton">i</button>
                 <p>Enter here:</p>
                 <textarea id="input" name="input" rows="1" cols="50"></textarea>
                 <p id="timer"></p>
                 <p id="count"></p>
             </div>
-            <div class="winscreen" id="winscreen">
+
+            <div class="winscreen exclusion" id="winscreen">
                 <h2>YOU WIN!</h2>
                 <p id="finalTimer">Final Time: 0</p>
                 <p id="upgradeTime">Time/upgrade: 0</p>
+
+                <h2>Add a User</h2>
+                <form id="submitTime">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                    <input type="text" id="score" name="score" style="visibility: hidden;">
+                    
+                    <button type="submit">Upload</button>
+                </form>
             </div>
+
             <div class="container-quiz"></div>
             <script src="../js/upgradequiz.js"></script>
         </main>
