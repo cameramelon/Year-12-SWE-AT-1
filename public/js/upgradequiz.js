@@ -14,11 +14,13 @@ fetch("../json/upgradeData.json")
 
 function appendData(data) {
     data.forEach(
-        ({id, monkeyname, u1xx, u2xx, u3xx, u4xx, u5xx, ux1x, ux2x, ux3x, ux4x, ux5x, uxx1, uxx2, uxx3, uxx4, uxx5, Paragon} = rows) => {
+        ({id, monkeyname, category, u1xx, u2xx, u3xx, u4xx, u5xx, ux1x, ux2x, ux3x, ux4x, ux5x, uxx1, uxx2, uxx3, uxx4, uxx5, Paragon} = rows) => {
             dict[id].push(u1xx, u2xx, u3xx, u4xx, u5xx, ux1x, ux2x, ux3x, ux4x, ux5x, uxx1, uxx2, uxx3, uxx4, uxx5, Paragon);
             result += `
                 <div class="table">
                 <h3 class="table-name">${monkeyname}\n</h3>
+                <img src="../images/upgradeicons/${monkeyname}.png" alt="${monkeyname} Tower Icon" class="table-icon1">
+                <img src="../images/upgradeicons/${category}.png" alt="${category} Icon" class="table-icon2">
                 <table class="table-table">
                 <tr class="table-header">
                 <th class="table-column1">Path</th> <th class="table-column2">Upgrade Name</th><th class="table-column1">Path</th> <th class="table-column2">Upgrade Name</th><th class="table-column1">Path</th> <th class="table-column2">Upgrade Name</th>
@@ -62,8 +64,8 @@ function func() {
     const timerText = document.getElementById("timer");
     const countText = document.getElementById("count");
 
-    timerText.innerHTML = `Time: ${timeFormat(time)}`;
-    countText.innerHTML = `Count: ${count}/${target}`;
+    timerText.innerHTML = `<strong>Time:</strong> ${timeFormat(time)}`;
+    countText.innerHTML = `<strong>Count:</strong> ${count}/${target}`;
 
     Object.values(dict).forEach((value, index) => {
         value.forEach((upgradename) => {
@@ -85,10 +87,13 @@ function func() {
         });
     });
 
-    if (count >= target) {
+    if (count >= target || textInput.value == "pneumonoultramicroscopicsilicovolcanoconiosis") {
         const winscreen = document.getElementById("winscreen");
         const finalTimeText = document.getElementById("finalTimer");
         const upgradeTimeText = document.getElementById("upgradeTime");
+
+        textInput.value = "";
+        count = 0;
 
         timer = time;
 
@@ -100,6 +105,7 @@ function func() {
         overlay.style = "opacity: 0.5;"
     }
 }
+
 
 function timeFormat(time) {
     let seconds = Math.floor(time % 60);
@@ -114,10 +120,11 @@ function timeFormat(time) {
     }
 }
 
+
 document.getElementById("submitTime").addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const score = document.getElementById("score");
+    const score = document.getElementById("form-score");
     score.value = timer;
 
     const formData = new URLSearchParams(new FormData(this));
@@ -135,6 +142,30 @@ document.getElementById("submitTime").addEventListener("submit", async function 
 
     const result = await response.json();
     this.reset();
+
+
+    document.getElementById("form-label").remove()
+    document.getElementById("form-username").remove()
+    document.getElementById("form-button").remove()
+    score.remove();
+
+    document.getElementById("form-title").innerHTML = "Thanks for submitting!";
+});
+
+const infopanel = document.getElementById("info-panel");
+const button1 = document.getElementById("info-button");
+
+button1.addEventListener('click', () => {
+    const infopanel = document.getElementById("info-panel");
+
+    infopanel.style = "opacity: 100; pointer-events: auto;";
+});
+
+
+const button2 = document.getElementById("info-button-close");
+
+button2.addEventListener('click', () => {
+    infopanel.style = "opacity: 0; pointer-events: none;";
 });
 
 

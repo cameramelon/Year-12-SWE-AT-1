@@ -29,7 +29,7 @@ f.write("[\n")
 for row in data2:
     f.write("{\n")
     f.write(
-        f'"id":{row[0]},\n"monkeyname":"{row[1]}",\n"u1xx":"{row[2]}",\n"u2xx":"{row[3]}",\n"u3xx":"{row[4]}",\n"u4xx":"{row[5]}",\n"u5xx":"{row[6]}",\n"ux1x":"{row[7]}",\n"ux2x":"{row[8]}",\n"ux3x":"{row[9]}",\n"ux4x":"{row[10]}",\n"ux5x":"{row[11]}",\n"uxx1":"{row[12]}",\n"uxx2":"{row[13]}",\n"uxx3":"{row[14]}",\n"uxx4":"{row[15]}",\n"uxx5":"{row[16]}",\n"Paragon":"{row[17]}"\n'
+        f'"id":{row[0]},\n"monkeyname":"{row[1]}",\n"category":"{row[2]}",\n"u1xx":"{row[3]}",\n"u2xx":"{row[4]}",\n"u3xx":"{row[5]}",\n"u4xx":"{row[6]}",\n"u5xx":"{row[7]}",\n"ux1x":"{row[8]}",\n"ux2x":"{row[9]}",\n"ux3x":"{row[10]}",\n"ux4x":"{row[11]}",\n"ux5x":"{row[12]}",\n"uxx1":"{row[13]}",\n"uxx2":"{row[14]}",\n"uxx3":"{row[15]}",\n"uxx4":"{row[16]}",\n"uxx5":"{row[17]}",\n"Paragon":"{row[18]}"\n'
     )
     if row == data2[len(data2) - 1]:
         f.write("}\n")

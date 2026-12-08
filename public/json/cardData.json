@@ -2,7 +2,7 @@
 {
 "ID":1,
 "name":"Bloondle",
-"hyperlink":"html/bloondle.html",
+"hyperlink":"bloondle.html",
 "about":"Complete a series of Bloons-related daily puzzles! Guess monkeys, rounds, and maps!",
 "image":"../images/bloondle.png",
 "alt":"Bloondle Icon",
@@ -11,7 +11,7 @@
 {
 "ID":2,
 "name":"The Upgrade Quiz",
-"hyperlink":"html/upgradequiz.html",
+"hyperlink":"upgradequiz.html",
 "about":"Can you name every monkey upgrade in the game? Test yourself!",
 "image":"../images/upgradequiz.png",
 "alt":"Upgrade Quiz Icon",

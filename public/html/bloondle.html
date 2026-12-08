@@ -19,43 +19,58 @@
         <link rel="icon" type="image/x-icon" href="../images/favicon.png" />
     </head>
     <body>
-        <nav>
-            <h1>BLOONDLE (ROUNDS)</h1>
-            <h3>Can you guess the round?</h3>
-        </nav>
+        <main>
+            <nav class="nav">
+                <ul class="navlinks">
+                    <li class="navtitle">
+                        <img src="../images/favicon.png" alt="Bloons Hub Logo" style="width: 24px; height: 24px; margin-right: 12px;">
+                        <p><strong>THE BLOONS HUB</strong></p>
+                    </li>
 
-        <div class="textbox">
-            <p><strong>Guess Round:</strong></p>
-            <textarea id="input" name="input" rows="1" cols="6"></textarea>
-        </div>
+                    <li><a href="home.html">Home</a></li>
+                    <li class="current">Bloondle</li>
+                    <li><a href="upgradequiz.html">Upgrades Quiz</a></li>
+                </ul>
+            </nav>
 
-        <div class="hintarea">
-            <div class="hints">
-                <p><strong>Hint 1:</strong></p>
-                <p id="hint1">#############</p>
+            <div class="title">
+                <h1 id="title">BLOONDLE</h1>
+                <h3>Can you guess the mystery round?</h3>
             </div>
-            <div class="hints">
-                <p><strong>Hint 2:</strong></p>
-                <p id="hint2">#############</p>
-            </div>
-            <div class="hints">
-                <p><strong>Hint 3:</strong></p>
-                <p id="hint3">#############</p>
-            </div>
-            <div class="hints">
-                <p><strong>Hint 4:</strong></p>
-                <p id="hint4">#############</p>
-            </div>
-            <div class="hints">
-                <p><strong>Hint 5:</strong></p>
-                <p id="hint5">#############</p>
-            </div>
-            <div class="buttonarea">
-                <button type="button" id="button">Reveal Hint</button>
-            </div>
-        </div>
 
-        <script src="../js/bloondle.js"></script>
+            <div class="textbox">
+                <p><strong>Guess Round:</strong></p>
+                <textarea id="input" name="input" rows="1" cols="6"></textarea>
+            </div>
 
+            <div class="hintarea">
+                <div class="hints">
+                    <p><strong>Hint 1:</strong></p>
+                    <p id="hint1">#############</p>
+                </div>
+                <div class="hints">
+                    <p><strong>Hint 2:</strong></p>
+                    <p id="hint2">#############</p>
+                </div>
+                <div class="hints">
+                    <p><strong>Hint 3:</strong></p>
+                    <p id="hint3">#############</p>
+                </div>
+                <div class="hints">
+                    <p><strong>Hint 4:</strong></p>
+                    <p id="hint4">#############</p>
+                </div>
+                <div class="hints">
+                    <p><strong>Hint 5:</strong></p>
+                    <p id="hint5">#############</p>
+                </div>
+                <div class="buttonarea">
+                    <button type="button" id="button">Reveal Hint</button>
+                </div>
+            </div>
+
+            <script src="../js/bloondle.js"></script>
+            
+            </main>
     </body>
 </html>

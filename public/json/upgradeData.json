@@ -2,6 +2,7 @@
 {
 "id":1,
 "monkeyname":"Dart Monkey",
+"category":"Primary",
 "u1xx":"Sharp Shots",
 "u2xx":"Razor Sharp Shots",
 "u3xx":"Spike-o-pult",
@@ -22,6 +23,7 @@
 {
 "id":2,
 "monkeyname":"Boomerang Monkey",
+"category":"Primary",
 "u1xx":"Improved Rangs",
 "u2xx":"Glaives",
 "u3xx":"Glaive Ricochet",
@@ -42,6 +44,7 @@
 {
 "id":3,
 "monkeyname":"Bomb Shooter",
+"category":"Primary",
 "u1xx":"Bigger Bombs",
 "u2xx":"Heavy Bombs",
 "u3xx":"Really Big Bombs",
@@ -62,6 +65,7 @@
 {
 "id":4,
 "monkeyname":"Tack Shooter",
+"category":"Primary",
 "u1xx":"Faster Shooting",
 "u2xx":"Even Faster Shooting",
 "u3xx":"Hot Shots",
@@ -82,6 +86,7 @@
 {
 "id":5,
 "monkeyname":"Ice Monkey",
+"category":"Primary",
 "u1xx":"Permafrost",
 "u2xx":"Cold Snap",
 "u3xx":"Ice Shards",
@@ -102,6 +107,7 @@
 {
 "id":6,
 "monkeyname":"Glue Gunner",
+"category":"Primary",
 "u1xx":"Glue Soak",
 "u2xx":"Corrosive Glue",
 "u3xx":"Bloon Dissolver",
@@ -122,6 +128,7 @@
 {
 "id":7,
 "monkeyname":"Desperado",
+"category":"Primary",
 "u1xx":"Quickdraw",
 "u2xx":"Standoff",
 "u3xx":"Big Iron",
@@ -142,6 +149,7 @@
 {
 "id":8,
 "monkeyname":"Sniper Monkey",
+"category":"Military",
 "u1xx":"Full Metal Jacket",
 "u2xx":"Large Calibre",
 "u3xx":"Deadly Precision",
@@ -162,6 +170,7 @@
 {
 "id":9,
 "monkeyname":"Monkey Sub",
+"category":"Military",
 "u1xx":"Longer Range",
 "u2xx":"Advanced Intel",
 "u3xx":"Submerge and Support",
@@ -182,6 +191,7 @@
 {
 "id":10,
 "monkeyname":"Monkey Buccaneer",
+"category":"Military",
 "u1xx":"Faster Shooting",
 "u2xx":"Double Shot",
 "u3xx":"Destroyer",
@@ -202,6 +212,7 @@
 {
 "id":11,
 "monkeyname":"Monkey Ace",
+"category":"Military",
 "u1xx":"Rapid Fire",
 "u2xx":"Lots More Darts",
 "u3xx":"Fighter Plane",
@@ -222,6 +233,7 @@
 {
 "id":12,
 "monkeyname":"Heli Pilot",
+"category":"Military",
 "u1xx":"Quad Darts",
 "u2xx":"Pursuit",
 "u3xx":"Razor Rotors",
@@ -242,6 +254,7 @@
 {
 "id":13,
 "monkeyname":"Mortar Monkey",
+"category":"Military",
 "u1xx":"Bigger Blast",
 "u2xx":"Bloon Buster",
 "u3xx":"Shell Shock",
@@ -262,6 +275,7 @@
 {
 "id":14,
 "monkeyname":"Dartling Gunner",
+"category":"Military",
 "u1xx":"Focused Firing",
 "u2xx":"Laser Shock",
 "u3xx":"Laser Cannon",
@@ -282,6 +296,7 @@
 {
 "id":15,
 "monkeyname":"Wizard Monkey",
+"category":"Magic",
 "u1xx":"Guided Magic",
 "u2xx":"Arcane Blast",
 "u3xx":"Arcane Mastery",
@@ -302,6 +317,7 @@
 {
 "id":16,
 "monkeyname":"Super Monkey",
+"category":"Magic",
 "u1xx":"Laser Blasts",
 "u2xx":"Plasma Blasts",
 "u3xx":"Sun Avatar",
@@ -322,6 +338,7 @@
 {
 "id":17,
 "monkeyname":"Ninja Monkey",
+"category":"Magic",
 "u1xx":"Ninja Discipline",
 "u2xx":"Sharp Shurikens",
 "u3xx":"Double Shot",
@@ -342,6 +359,7 @@
 {
 "id":18,
 "monkeyname":"Alchemist",
+"category":"Magic",
 "u1xx":"Bigger Potions",
 "u2xx":"Acidic Mixture Dip",
 "u3xx":"Berserker Brew",
@@ -362,6 +380,7 @@
 {
 "id":19,
 "monkeyname":"Druid",
+"category":"Magic",
 "u1xx":"Hard Thorns",
 "u2xx":"Heart of Thunder",
 "u3xx":"Druid of the Storm",
@@ -382,6 +401,7 @@
 {
 "id":20,
 "monkeyname":"Mermonkey",
+"category":"Magic",
 "u1xx":"Trident Efficiency",
 "u2xx":"Trident Swiftness",
 "u3xx":"Abyss Dweller",
@@ -402,6 +422,7 @@
 {
 "id":21,
 "monkeyname":"Skywarden",
+"category":"Magic",
 "u1xx":"Aerial Attunement",
 "u2xx":"Zephyr Sense",
 "u3xx":"Wind Weaver",
@@ -422,6 +443,7 @@
 {
 "id":22,
 "monkeyname":"Monkey Village",
+"category":"Support",
 "u1xx":"Bigger Radius",
 "u2xx":"Jungle Drums",
 "u3xx":"Primary Training",
@@ -442,6 +464,7 @@
 {
 "id":23,
 "monkeyname":"Banana Farm",
+"category":"Support",
 "u1xx":"Increased Production",
 "u2xx":"Greater Production",
 "u3xx":"Banana Plantation",
@@ -462,6 +485,7 @@
 {
 "id":24,
 "monkeyname":"Spike Factory",
+"category":"Support",
 "u1xx":"Bigger Stacks",
 "u2xx":"White Hot Spikes",
 "u3xx":"Spiked Balls",
@@ -482,6 +506,7 @@
 {
 "id":25,
 "monkeyname":"Engineer Monkey",
+"category":"Support",
 "u1xx":"Sentry Gun",
 "u2xx":"Faster Engineering",
 "u3xx":"Sprockets",
@@ -502,6 +527,7 @@
 {
 "id":26,
 "monkeyname":"Beast Handler",
+"category":"Support",
 "u1xx":"Piranha",
 "u2xx":"Barracuda",
 "u3xx":"Great White",
@@ -522,6 +548,7 @@
 {
 "id":27,
 "monkeyname":"Bloonscrapper",
+"category":"Support",
 "u1xx":"Suckier",
 "u2xx":"Heavy Duty Suction",
 "u3xx":"Xenofitted Bloonchipper",
