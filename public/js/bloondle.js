@@ -50,6 +50,7 @@ if (threshold == 4) {
 console.log(round);
 
 let hintcount = 0;
+let lives = 3;
 
 const hinttext = ["", "", "", "", ""]
 
@@ -120,25 +121,51 @@ function revealHint(id) {
     }
 }
 
-function check() {
-    const hint1 = document.getElementById("hint1");
+document.getElementById("guess-button").addEventListener('click', () => {
     const input = document.getElementById("input");
 
     if (input.value == round) {
-        hint1.innerHTML = "you won yippee this is a placeholder";
-        brightness(60);
+        const blackoverlay = document.getElementById("overlay-black");
+        blackoverlay.style = "opacity: 0.5;"
+    }
+    else {
+        const redoverlay = document.getElementById('overlay-red');
+        redoverlay.classList.remove('animation');
+        void redoverlay.offsetWidth; 
+        redoverlay.style.opacity = '0.5';
+        redoverlay.classList.add('animation');
+
+        input.value = "";
+        lives -= 1;
+    }
+});
+
+const heartslist = [document.getElementById("heart1"), document.getElementById("heart2"), document.getElementById("heart3")]
+
+function hearts() {
+    let index = 0;
+
+    heartslist.forEach(heart => {
+        index += 1;
+        if (lives >= index) {
+            heart.src = "../images/heart.png";
+        }
+        else {
+            heart.src = "../images/empty-heart.png";
+        }
+    });
+
+    if (lives == 0) {
+        const redoverlay = document.getElementById('overlay-red');
+        redoverlay.style = "animation: fadeIn 0.4s ease-out forwards;"
+
+        const YOUDIED = document.getElementById("YOUDIED");
+        YOUDIED.style = "animation: fadeIn 0.6s ease-out forwards; width: 50%; height: 100%; margin-inline: auto; visibility: visible;"
     }
 }
 
-function brightness(brightness) {
-    const elements = document.querySelectorAll('*:not(.exclusion)');
+const intervalId = setInterval(hearts, 1);
 
-    elements.forEach(el => {
-        el.style = `filter: brightness(${brightness}%);`;
-    });
-}
-
-const intervalId = setInterval(check, 1);
 
 const button = document.getElementById("button");
 
@@ -149,3 +176,25 @@ button.addEventListener('click', () => {
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+
+let time = 0;
+
+function timeFormat(time) {
+    let seconds = Math.floor(time % 60);
+    let minutes = Math.floor((time % 3600) / 60);
+    let hours = Math.floor(time / 3600);
+
+    if (hours >= 1) {
+        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+    else {
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+}
+
+setInterval(() => {
+    if (hintcount > 0) {
+        time += 1;
+    }
+}, 1000);

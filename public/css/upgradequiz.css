@@ -8,6 +8,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scrollbar-width: none;
 }
 
 body {
@@ -101,7 +102,7 @@ main {
 
 .textbox {
     position: sticky;
-    z-index: 1000;
+    z-index: 998;
 
     width: 30rem;
     top: 4rem;

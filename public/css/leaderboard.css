@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap");
+
+
+/* MAIN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
+
+body {
+    background: #fdfdfd;
+    font-family: "Quantico", sans-serif;
+    font-size: 1rem;
+
+    background-image: url("../images/background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 0.5rem;
+    text-align: center;
+    align-items: center;
+}
+
+
+/* NAVIGATION BAR */
+
+.nav {
+    position: fixed;
+    width: 100%;
+    left: 0;
+    top: 0;
+
+    padding: 0.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    background-color: #e5dce3;
+    border: 1px solid black;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+
+    z-index: 1000;
+}
+
+.navlinks {
+    list-style: none;
+    display: flex;
+
+    gap: 2rem;
+    font-size: 18px;
+}
+
+.navlinks li.current, .navlinks li a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #522d63;
+}
+
+.navlinks li.current {
+    color: rgb(70, 70, 70);
+}
+
+.navlinks li a:hover {
+    color: #b089c2;
+}
+
+.navlinks li:first-child {
+    margin-right: auto;
+    text-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.navtitle {
+    display: flex;
+}
+
+.title {
+    text-align: center;
+    color: #68646e;
+    text-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}

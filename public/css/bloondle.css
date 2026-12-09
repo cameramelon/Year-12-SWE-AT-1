@@ -8,6 +8,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scrollbar-width: none;
 }
 
 body {
@@ -97,6 +98,8 @@ main {
 }
 
 
+/* TEXT BOX */
+
 textarea {
     font-family: "Quantico", sans-serif;
     background: #e5dce3;
@@ -108,26 +111,31 @@ textarea {
     font-weight: bold;
 
     padding: 0;
-    margin-top: 0.5rem;
 
     resize: none;
 }
 
 .textbox {
+    position: sticky;
     margin-inline: auto;
     width: 16rem;
-    margin-top: 2rem;
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 
     border: 1px solid black;
     border-radius: 4px;
     padding: 1rem;
+    padding-bottom: 0rem;
     background: #efe6ec;
 
     box-shadow:
         0 10px 20px rgba(0, 0, 0, 0.19),
         0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.textbox button:not(.info-button) {
+    display: block;
+    margin: 1rem auto;
 }
 
 .hints {
@@ -148,6 +156,26 @@ textarea {
         0 6px 6px rgba(0, 0, 0, 0.23);
 }
 
+
+/* BUTTONS */
+
+button {
+    font-family: 'Quantico';
+    background-color:#e8cfec;
+}
+
+.info-button {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 16px;
+
+    margin: 0.4rem;
+
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
 .buttonarea {
     text-align: center;
 
@@ -158,4 +186,65 @@ button {
     margin-top: 0.5rem;
     font-family:'Quantico';
     background-color: #c5afcf;
+}
+
+
+/* HEARTS */
+
+.hearts img {
+    padding: 0.5rem;
+}
+
+
+/* OTHER */
+
+.overlay-black {
+    position: fixed;
+    z-index: 999;
+
+    background-color: black;
+    opacity: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.overlay-red {
+    position: fixed;
+    z-index: 999;
+
+    background-color: red;
+    opacity: 0;
+
+    display: flex;
+    justify-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.animation {
+    animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+    opacity: 0;
+    }
+    to {
+    opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+    opacity: 0.5;
+    }
+    to {
+    opacity: 0;
+    }
 }
