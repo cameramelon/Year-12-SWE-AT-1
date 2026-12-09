@@ -109,7 +109,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (36, "P
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (37, "Black,White,Lead,Zebra,Camo White", 43.51, 1202, 11875, "25,25,15,10,7");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (38, "White,Pink,Lead,Zebra,Ceramic", 29.06, 1157, 13214, "17,42,14,10,2");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (39, "Black,White,Zebra,Rainbow,Regrow Rainbow", 37.93, 1620, 14491, "10,10,20,18,2");
---INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (40, );
+INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (40, "MOAB", 0.5, 616, 16250, "1");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (41, "Black,Zebra", 46.2, 2040, 16771, "60,60");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (42, "Regrow Rainbow,Camo Rainbow", 11.6, 517, 18952, "6,5");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (43, "Rainbow, Ceramic", 9.26, 1198, 19611, "10,7");
@@ -129,7 +129,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (56, "C
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (57, "MOAB,Rainbow,MOAB", 26.23, 4344, 47160.5, "2,40,2");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (58, "Ceramic,MOAB,Fortified Ceramic", 43.98, 5780, 49019.5, "15,5,10");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (59, "Ceramic,Camo Lead,Regrow Ceramic", 26.16, 4270, 51317.5, "20,50,10");
---INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (60);
+INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (60, "BFB", 0.5, 3164, 53476.5, "1");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (61, "Regrow Zebra,MOAB", 20, 6530, 54399, "150,5");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (62, "Purple,MOAB,Fortified MOAB,Camo Rainbow", 48.29, 8247, 55631, "250,5,2,15");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (63, "Lead,Ceramic,Ceramic,Ceramic", 42.25, 14413, 57017.4, "75,40,40,42");
@@ -149,7 +149,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (76, "R
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (77, "MOAB,BFB", 58.92, 22596, 82007.2, "11,5");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (78, "Rainbow,Ceramic,BFB,Purple,Camo Ceramic", 90, 26382, 84547.4, "150,75,1,80,72");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (79, "Rainbow,BFB,Fortified BFB", 60, 45804, 89409.4, "500,4,2");
---INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (80);
+INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (80, "ZOMG", 1, 16656, 96118.4, "1");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (81, "BFB,BFB", 26.47, 44506, 97518.6, "9,8");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (82, "BFB,Fortified BFB", 35.68, 52320, 102884.6, "10,5");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (83, "Ceramic,Regrow Ceramic,Fortified Ceramic,MOAB", 60.2, 25080, 107641.6, "40,40,40,30");
@@ -169,7 +169,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (96, "B
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (97, "Fortified ZOMG", 5, 69984, 163475.9, "2");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (98, "Fortified BFB,Fortified ZOMG", 30, 327456, 164893.1, "30,8");
 INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (99, "MOAB,Fortified DDT", 12, 47424, 174546.9, "60,9");
---INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (100);
+INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (100, "BAD", 0.05, 67200, 177374.8, "1");
 
 
 DROP TABLE upgradeleaderboard;

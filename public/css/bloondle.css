@@ -189,10 +189,104 @@ button {
 }
 
 
+/* INFO PANEL */
+
+.info-panel {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8rem;
+
+    width: 35rem;
+
+    padding: 0.5rem;
+    padding-bottom: 1rem;
+
+    background-color: #e8cfec;
+    border-radius: 8px;
+    border: 1px black solid;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.info-panel p {
+    text-align: left;
+}
+
+.info-panel h2 {
+    margin-bottom: 1rem;
+}
+
+
 /* HEARTS */
 
 .hearts img {
     padding: 0.5rem;
+}
+
+
+/* WIN SCREEN */
+
+.winscreen {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8rem;
+
+    width: 30rem;
+
+    padding: 0.5rem;
+
+    background-color: #e8cfec;
+    border-radius: 8px;
+    border: 1px black solid;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.winscreen a {
+    text-decoration: none;
+    color: rgb(61, 40, 61);
+}
+
+.winscreen a:hover {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.deathscreen {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+
+    background-color: red;
+    color: white;
+    font-size: 24px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.deathscreen a {
+    text-decoration: none;
+    color: white;
+}
+
+.deathscreen a:hover {
+    text-decoration: underline;
+    font-weight: bold;
 }
 
 

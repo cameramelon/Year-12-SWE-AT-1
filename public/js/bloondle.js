@@ -31,23 +31,10 @@ if ("serviceWorker" in navigator) {
 }
 
 
-let round = 0;
-const threshold = getRandomInt(1, 4);
 
-if (threshold == 1) {
-    round = getRandomInt(21, 39);
-}
-if (threshold == 2) {
-    round = getRandomInt(41, 59);
-}
-if (threshold == 3) {
-    round = getRandomInt(61, 79);
-}
-if (threshold == 4) {
-    round = getRandomInt(81, 99);
-}
+const round = getRandomInt(21, 100);
 
-console.log(round);
+// console.log(round);
 
 let hintcount = 0;
 let lives = 3;
@@ -125,8 +112,16 @@ document.getElementById("guess-button").addEventListener('click', () => {
     const input = document.getElementById("input");
 
     if (input.value == round) {
+        input.value = "";
+
         const blackoverlay = document.getElementById("overlay-black");
-        blackoverlay.style = "opacity: 0.5;"
+        blackoverlay.style = "opacity: 0.5; pointer-events: auto;"
+
+        const winscreen = document.getElementById("winscreen");
+        const timer = document.getElementById("winscreen-timer");
+
+        winscreen.style = "animation: fadeIn 0.4s ease-out forwards; pointer-events: auto;"
+        timer.innerHTML = `Time: ${timeFormat(time)}<br>You used ${hintcount} out of 5 guesses.`;
     }
     else {
         const redoverlay = document.getElementById('overlay-red');
@@ -160,7 +155,13 @@ function hearts() {
         redoverlay.style = "animation: fadeIn 0.4s ease-out forwards;"
 
         const YOUDIED = document.getElementById("YOUDIED");
-        YOUDIED.style = "animation: fadeIn 0.6s ease-out forwards; width: 50%; height: 100%; margin-inline: auto; visibility: visible;"
+        YOUDIED.style = "animation: fadeIn 0.4s ease-out forwards; width: 25%; height: 50%; margin-inline: auto; visibility: visible;"
+
+        const deathscreen = document.getElementById("deathscreen");
+        deathscreen.style = "animation: fadeIn 0.8s ease-out forwards; pointer-events: auto;";
+
+        const deathscreenround = document.getElementById("deathscreen-round");
+        deathscreenround.innerHTML = `<strong>The correct round was: ${round}</strong>`;
     }
 }
 
@@ -176,6 +177,23 @@ button.addEventListener('click', () => {
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+
+const infopanel = document.getElementById("info-panel");
+const button1 = document.getElementById("info-button");
+
+button1.addEventListener('click', () => {
+    const infopanel = document.getElementById("info-panel");
+
+    infopanel.style = "opacity: 100; pointer-events: auto;";
+});
+
+
+const button2 = document.getElementById("info-button-close");
+
+button2.addEventListener('click', () => {
+    infopanel.style = "opacity: 0; pointer-events: none;";
+});
 
 
 let time = 0;
