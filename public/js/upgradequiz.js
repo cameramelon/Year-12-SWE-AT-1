@@ -1,4 +1,4 @@
-// get data from the backend
+// Getting data from the backend
 
 fetch("../json/upgradeData.json")
     .then(function (response) {
@@ -51,19 +51,23 @@ if ("serviceWorker" in navigator) {
 }
 
 
-// actual code starts here :)
-let count = 0;
+// Declaring Variables
 
-let target = 419;
+let count = 0;  // How many correct upgrades the user has guessed
+let target = 419;  // How many upgrades there are
 
+
+// Function that loops every ms
 
 function func() {
     const textInput = document.getElementById("input");
     const timerText = document.getElementById("timer");
     const countText = document.getElementById("count");
 
-    timerText.innerHTML = `<strong>Time:</strong> ${timeFormat(time)}`;
-    countText.innerHTML = `<strong>Count:</strong> ${count}/${target}`;
+    if (timer) {
+        timerText.innerHTML = `<strong>Time:</strong> ${timeFormat(time)}`;
+        countText.innerHTML = `<strong>Count:</strong> ${count}/${target}`;
+    }
 
     Object.values(dict).forEach((value, index) => {
         value.forEach((upgradename) => {
@@ -93,7 +97,7 @@ function func() {
         textInput.value = "";
         count = 0;
 
-        timer = time;
+        timer = false;
 
         winscreen.style = "animation: fadeIn 0.4s ease-out forwards; pointer-events: auto;"
         finalTimeText.innerHTML = `Final Time: ${timeFormat(time)}`;
@@ -107,13 +111,13 @@ function func() {
 const intervalId = setInterval(func, 1);
 
 
-// submission of data
+// Submission of data to the backend
 
 document.getElementById("submitTime").addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const score = document.getElementById("form-score");
-    score.value = timer;
+    score.value = time;
 
     const formData = new URLSearchParams(new FormData(this));
 
@@ -141,7 +145,42 @@ document.getElementById("submitTime").addEventListener("submit", async function 
 });
 
 
-// information buttons
+// Start/give up button
+
+const startbutton = document.getElementById("start-button");
+
+startbutton.addEventListener('click', () => {
+    startbutton.innerHTML = "Give Up";
+    startbutton.style = "background-color: #c5afcf; font-weight: bold;"
+    
+    if (timer == false) {
+        timer = true;
+    }
+    else {
+        giveUp();
+    }
+});
+
+function giveUp() {
+    Object.values(dict).forEach((value, index) => {
+        value.forEach((upgradename) => {
+            if (upgradename != "") {
+                tablebox = document.getElementById(index + 1 + "-" + value.indexOf(upgradename));
+
+                if (tablebox.innerHTML.trim() === "" && tablebox != null) {
+                    tablebox.style = "color: red;";
+                    tablebox.innerHTML = upgradename;
+                }
+            }
+        });
+    });
+
+    const textbox = document.getElementById("textbox");
+    textbox.remove();
+}
+
+
+// Information buttons
 
 const infopanel = document.getElementById("info-panel");
 const button1 = document.getElementById("info-button");
@@ -156,10 +195,10 @@ button2.addEventListener('click', () => {
 });
 
 
-// timer
+// Timer
 
 let time = 0;
-let timer = 0;
+let timer = false;
 
 function timeFormat(time) {
     let seconds = Math.floor(time % 60);
@@ -175,7 +214,7 @@ function timeFormat(time) {
 }
 
 setInterval(() => {
-    if (count < target) {
+    if (timer) {
         time += 1;
     }
 }, 1000);

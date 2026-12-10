@@ -1,4 +1,4 @@
-// get data from the backend
+// Getting data from the backend
 
 fetch("../json/bloondleData.json")
     .then(function (response) {
@@ -32,7 +32,7 @@ if ("serviceWorker" in navigator) {
 }
 
 
-// actual code starts here
+// Declaration of variables
 
 const round = getRandomInt(21, 100);
 // console.log(round);
@@ -47,7 +47,7 @@ function getRandomInt(min, max) {
 }
 
 
-// inital setup of hints
+// Initial setup of the hints
 
 function setHints() {
     const hints = dict[round].split("-");
@@ -100,6 +100,9 @@ function setHints() {
     });
 }
 
+
+// Revealing hints
+
 function revealHint(id) {
     const hint1 = document.getElementById("hint1");
     const hint2 = document.getElementById("hint2");
@@ -114,6 +117,9 @@ function revealHint(id) {
         hintcount += 1;
     }
 }
+
+
+// Handling guessing
 
 document.getElementById("guess-button").addEventListener('click', () => {
     const input = document.getElementById("input");
@@ -143,7 +149,7 @@ document.getElementById("guess-button").addEventListener('click', () => {
 });
 
 
-// hearts
+// Hearts visuals + deathscreen
 
 const heartslist = [document.getElementById("heart1"), document.getElementById("heart2"), document.getElementById("heart3")]
 
@@ -178,7 +184,7 @@ function hearts() {
 const intervalId = setInterval(hearts, 1);
 
 
-// buttons
+// Reveal Hint button
 
 const button = document.getElementById("button");
 
@@ -187,7 +193,7 @@ button.addEventListener('click', () => {
 });
 
 
-// information buttons
+// Information buttons
 
 const infopanel = document.getElementById("info-panel");
 const button1 = document.getElementById("info-button");
@@ -204,8 +210,7 @@ button2.addEventListener('click', () => {
 });
 
 
-// timer
-
+// Timer
 
 let time = 0;
 
