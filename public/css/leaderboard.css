@@ -96,3 +96,51 @@ main {
     padding-top: 3rem;
     padding-bottom: 3rem;
 }
+
+
+/* SEARCH BAR */
+
+.search {
+    position: sticky;
+    margin-inline: auto;
+    width: 24rem;
+    text-align: center;
+    margin-bottom: 2rem;
+
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 1rem;
+    padding-bottom: 0rem;
+    background: #efe6ec;
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+input {
+    font-family: inherit;
+    width: 15rem;
+
+    margin: 1rem;
+}
+
+
+/* LEADERBOARD */
+
+.leaderboard-panel {
+    position: sticky;
+    margin-inline: auto;
+    width: 32rem;
+    margin-bottom: 2rem;
+    text-align: left;
+
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 1rem;
+    background: #efe6ec;
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+}

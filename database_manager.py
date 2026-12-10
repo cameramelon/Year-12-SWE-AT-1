@@ -59,3 +59,24 @@ for row in data2:
 f.write("]\n")
 
 f.close()
+
+
+con3 = sql.connect("database/data_source.db")
+cur3 = con3.cursor()
+data3 = cur3.execute("SELECT * FROM upgradeLeaderboard ORDER BY score ASC").fetchall()
+con3.close()
+f = open("public/json/leaderboardData.json", "w")
+
+f.write("[\n")
+for row in data3:
+    f.write("{\n")
+    f.write(
+        f'"id":{row[0]},\n"username":"{row[1]}",\n"score":{row[2]}\n'
+    )
+    if row == data3[len(data3) - 1]:
+        f.write("}\n")
+    else:
+        f.write("},\n")
+f.write("]\n")
+
+f.close()

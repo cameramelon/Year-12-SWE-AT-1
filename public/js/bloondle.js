@@ -1,5 +1,4 @@
-let result = "";
-const dict = []
+// get data from the backend
 
 fetch("../json/bloondleData.json")
     .then(function (response) {
@@ -11,6 +10,8 @@ fetch("../json/bloondleData.json")
     .catch(function (err) {
         console.log("error: " + err);
     });
+
+const dict = []
 
 function appendData(data) {
     data.forEach(
@@ -31,9 +32,9 @@ if ("serviceWorker" in navigator) {
 }
 
 
+// actual code starts here
 
 const round = getRandomInt(21, 100);
-
 // console.log(round);
 
 let hintcount = 0;
@@ -41,6 +42,12 @@ let lives = 3;
 
 const hinttext = ["", "", "", "", ""]
 
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+// inital setup of hints
 
 function setHints() {
     const hints = dict[round].split("-");
@@ -135,6 +142,9 @@ document.getElementById("guess-button").addEventListener('click', () => {
     }
 });
 
+
+// hearts
+
 const heartslist = [document.getElementById("heart1"), document.getElementById("heart2"), document.getElementById("heart3")]
 
 function hearts() {
@@ -168,19 +178,20 @@ function hearts() {
 const intervalId = setInterval(hearts, 1);
 
 
+// buttons
+
 const button = document.getElementById("button");
 
 button.addEventListener('click', () => {
     revealHint(hintcount + 1);
 });
 
-function getRandomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
 
+// information buttons
 
 const infopanel = document.getElementById("info-panel");
 const button1 = document.getElementById("info-button");
+const button2 = document.getElementById("info-button-close");
 
 button1.addEventListener('click', () => {
     const infopanel = document.getElementById("info-panel");
@@ -188,12 +199,12 @@ button1.addEventListener('click', () => {
     infopanel.style = "opacity: 100; pointer-events: auto;";
 });
 
-
-const button2 = document.getElementById("info-button-close");
-
 button2.addEventListener('click', () => {
     infopanel.style = "opacity: 0; pointer-events: none;";
 });
+
+
+// timer
 
 
 let time = 0;

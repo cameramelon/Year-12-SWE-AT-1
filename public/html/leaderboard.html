@@ -4,15 +4,13 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <meta
-            http-equiv="Content-Security-Policy"
-            content="script-src 'self';"
-        />
-        <link rel="stylesheet" href="../css/bloondle.css" />
+        <meta http-equiv="Content-Security-Policy" content="script-src 'self';"/>
+        <link rel="stylesheet" href="../css/leaderboard.css" />
         <title>The Bloons Hub - Bloondle</title>
         <link rel="manifest" href="../json/manifest.json" />
         <link rel="icon" type="image/x-icon" href="../images/favicon.png" />
     </head>
+
     <body>
         <div class="overlay-black" id="overlay-black"></div>
         <main>
@@ -32,8 +30,18 @@
 
             <div class="title">
                 <h1 id="title">LEADERBOARD</h1>
-                <h2>88888888</h2>
+                <h2>idk what to put here</h2>
             </div>
+
+            <div class="search">
+                <label for="searchbar"><strong>Search Here:</strong></label>
+                <input id="searchbar" name="searchbar">
+            </div>
+
+            <div class="leaderboard" id="leaderboard"></div>
+
+            <script src="../js/leaderboard.js"></script>
+
         </main>
     </body>
 </html>

@@ -173,7 +173,7 @@ INSERT INTO bloondlerounds(id, hint1, hint2, hint3, hint4, hint5) VALUES (100, "
 
 
 DROP TABLE upgradeleaderboard;
-DELETE FROM upgradeleaderboard;
+DELETE FROM upgradeleaderboard WHERE id > 1000;
 
 CREATE TABLE upgradeleaderboard (
     id INTEGER NOT NULL PRIMARY KEY,
