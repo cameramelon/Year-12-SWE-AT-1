@@ -71,7 +71,7 @@ f.write("[\n")
 for row in data3:
     f.write("{\n")
     f.write(
-        f'"id":{row[0]},\n"username":"{row[1]}",\n"score":{row[2]}\n'
+        f'"id":{row[0]},\n"username":"{row[1]}",\n"score":{row[2]},\n"date":"{row[3]}"\n'
     )
     if row == data3[len(data3) - 1]:
         f.write("}\n")

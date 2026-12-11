@@ -178,5 +178,6 @@ DELETE FROM upgradeleaderboard WHERE id > 1000;
 CREATE TABLE upgradeleaderboard (
     id INTEGER NOT NULL PRIMARY KEY,
     username TEXT NOT NULL,
-    score INTEGER NOT NULL
+    score INTEGER NOT NULL,
+    date DATE NOT NULL
 );

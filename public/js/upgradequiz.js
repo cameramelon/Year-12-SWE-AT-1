@@ -68,6 +68,9 @@ function func() {
         timerText.innerHTML = `<strong>Time:</strong> ${timeFormat(time)}`;
         countText.innerHTML = `<strong>Count:</strong> ${count}/${target}`;
     }
+    else {
+        return;
+    }
 
     Object.values(dict).forEach((value, index) => {
         value.forEach((upgradename) => {
@@ -118,6 +121,9 @@ document.getElementById("submitTime").addEventListener("submit", async function 
 
     const score = document.getElementById("form-score");
     score.value = time;
+
+    const date = document.getElementById("form-date");
+    date.value = new Date();
 
     const formData = new URLSearchParams(new FormData(this));
 
@@ -201,20 +207,21 @@ let time = 0;
 let timer = false;
 
 function timeFormat(time) {
+    let milliseconds = Math.floor((time % 1) * 100);
     let seconds = Math.floor(time % 60);
     let minutes = Math.floor((time % 3600) / 60);
     let hours = Math.floor(time / 3600);
 
     if (hours >= 1) {
-        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`;
     }
     else {
-        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`;
     }
 }
 
 setInterval(() => {
     if (timer) {
-        time += 1;
+        time += 0.01;
     }
-}, 1000);
+}, 10);
