@@ -15,8 +15,8 @@ const dict = []
 
 function appendData(data) {
     data.forEach(
-        ({id, hint1, hint2, hint3, hint4, hint5} = rows) => {
-            dict[id] = `${hint1}-${hint2}-${hint3}-${hint4}-${hint5}`;
+        ({id, bloons, roundtime, rbe, cash, blooncounts} = rows) => {
+            dict[id] = `${bloons}-${roundtime}-${rbe}-${cash}-${blooncounts}`;
         },
     );
 
@@ -124,6 +124,12 @@ function revealHint(id) {
 document.getElementById("guess-button").addEventListener('click', () => {
     const input = document.getElementById("input");
 
+    if (hintcount == 0) {
+        revealHint(1);
+        document.getElementById("guess-button").innerHTML = `Guess`;
+        return;
+    }
+
     if (input.value == round) {
         input.value = "";
 
@@ -134,7 +140,10 @@ document.getElementById("guess-button").addEventListener('click', () => {
         const timer = document.getElementById("winscreen-timer");
 
         winscreen.style = "animation: fadeIn 0.4s ease-out forwards; pointer-events: auto;"
-        timer.innerHTML = `Time: ${timeFormat(time)}<br>You used ${hintcount} out of 5 guesses.`;
+        timer.innerHTML = `Time: ${timeFormat(time)}<br>You won with ${lives}/3 lives left.`;
+        if (lives == 3) {
+            timer.innerHTML += ` Nice!`;
+        }
     }
     else {
         const redoverlay = document.getElementById('overlay-red');
@@ -145,6 +154,15 @@ document.getElementById("guess-button").addEventListener('click', () => {
 
         input.value = "";
         lives -= 1;
+
+        if (lives == 2) {
+            revealHint(2);
+            revealHint(3);
+            revealHint(4);
+        }
+        if (lives == 1) {
+            revealHint(5);
+        }
     }
 });
 
@@ -171,7 +189,7 @@ function hearts() {
         redoverlay.style = "animation: fadeIn 0.4s ease-out forwards;"
 
         const YOUDIED = document.getElementById("YOUDIED");
-        YOUDIED.style = "animation: fadeIn 0.4s ease-out forwards; width: 25%; height: 50%; margin-inline: auto; visibility: visible;"
+        YOUDIED.style = "animation: fadeIn 0.4s ease-out forwards; width: 75%; max-width: 500px; height: 50%; margin-inline: auto; visibility: visible; height: auto; max-height: 50%; flex-shrink: 0;";
 
         const deathscreen = document.getElementById("deathscreen");
         deathscreen.style = "animation: fadeIn 0.8s ease-out forwards; pointer-events: auto;";
@@ -182,15 +200,6 @@ function hearts() {
 }
 
 const intervalId = setInterval(hearts, 1);
-
-
-// Reveal Hint button
-
-const button = document.getElementById("button");
-
-button.addEventListener('click', () => {
-    revealHint(hintcount + 1);
-});
 
 
 // Information buttons

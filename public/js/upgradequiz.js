@@ -156,7 +156,7 @@ document.getElementById("submitTime").addEventListener("submit", async function 
 const startbutton = document.getElementById("start-button");
 
 startbutton.addEventListener('click', () => {
-    startbutton.innerHTML = "Give Up";
+    startbutton.innerHTML = "I've given up";
     startbutton.style = "background-color: #c5afcf; font-weight: bold;"
     
     if (timer == false) {

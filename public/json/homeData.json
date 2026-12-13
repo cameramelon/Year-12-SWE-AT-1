@@ -5,8 +5,7 @@
 "hyperlink":"bloondle.html",
 "about":"Complete a series of Bloons-related daily puzzles! Guess monkeys, rounds, and maps!",
 "image":"../images/bloondle.png",
-"alt":"Bloondle Icon",
-"buttontext":"Play"
+"alt":"Bloondle Icon"
 },
 {
 "ID":2,
@@ -14,7 +13,6 @@
 "hyperlink":"upgradequiz.html",
 "about":"Can you name every monkey upgrade in the game? Test yourself!",
 "image":"../images/upgradequiz.png",
-"alt":"Upgrade Quiz Icon",
-"buttontext":"Play"
+"alt":"Upgrade Quiz Icon"
 }
 ]

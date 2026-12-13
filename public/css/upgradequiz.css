@@ -36,6 +36,9 @@ main {
 
 .nav {
     position: fixed;
+    display: flex;
+    justify-content: space-between;
+
     width: 100%;
     left: 0;
     top: 0;
@@ -53,36 +56,44 @@ main {
     z-index: 1000;
 }
 
-.navlinks {
+.nav-title, .nav-links {
     list-style: none;
     display: flex;
 
-    gap: 2rem;
-    font-size: 18px;
+    font-size: 16px;
 }
 
-.navlinks li.current, .navlinks li a {
-    text-decoration: none;
-    font-weight: bold;
-    color: #522d63;
+.nav-title {
+    justify-content: flex-start;
 }
 
-.navlinks li.current {
-    color: rgb(70, 70, 70);
-}
-
-.navlinks li a:hover {
-    color: #b089c2;
-}
-
-.navlinks li:first-child {
+.nav-title li {
     margin-right: auto;
     text-shadow:
         0 10px 20px rgba(0, 0, 0, 0.19),
         0 6px 6px rgba(0, 0, 0, 0.23);
 }
 
-.navtitle {
+.nav-links {
+    justify-content: flex-end; 
+    gap: 1.5rem;
+}
+
+.nav-links li.current, .nav-links li a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #522d63;
+}
+
+.nav-links li.current {
+    color: rgb(70, 70, 70);
+}
+
+.nav-links li a:hover {
+    color: #b089c2;
+}
+
+.nav-title-text {
     display: flex;
 }
 
@@ -122,6 +133,7 @@ main {
 }
 
 textarea {
+    display: block;
     font-family: "Quantico", sans-serif;
     background: #e5dce3;
     border: 1px solid black;

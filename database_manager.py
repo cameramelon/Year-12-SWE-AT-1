@@ -1,17 +1,17 @@
 import sqlite3 as sql
 
-con = sql.connect("database/data_source.db")
-cur = con.cursor()
-data = cur.execute("SELECT * FROM cards").fetchall()
-con.close()
-f = open("public/json/cardData.json", "w")
+con1 = sql.connect("database/data_source.db")
+cur1 = con1.cursor()
+data1 = cur1.execute("SELECT * FROM cards").fetchall()
+con1.close()
+f = open("public/json/homeData.json", "w")
 f.write("[\n")
-for row in data:
+for row in data1:
     f.write("{\n")
     f.write(
-        f'"ID":{row[0]},\n"name":"{row[1]}",\n"hyperlink":"{row[2]}",\n"about":"{row[3]}",\n"image":"{row[4]}",\n"alt":"{row[5]}",\n"buttontext":"{row[6]}"\n'
+        f'"ID":{row[0]},\n"name":"{row[1]}",\n"hyperlink":"{row[2]}",\n"about":"{row[3]}",\n"image":"{row[4]}",\n"alt":"{row[5]}"\n'
     )
-    if row == data[len(data) - 1]:
+    if row == data1[len(data1) - 1]:
         f.write("}\n")
     else:
         f.write("},\n")
@@ -50,7 +50,7 @@ f.write("[\n")
 for row in data2:
     f.write("{\n")
     f.write(
-        f'"id":{row[0]},\n"hint1":"{row[1]}",\n"hint2":{row[2]},\n"hint3":{row[3]},\n"hint4":{row[4]},\n"hint5":"{row[5]}"\n'
+        f'"id":{row[0]},\n"bloons":"{row[1]}",\n"roundtime":{row[2]},\n"rbe":{row[3]},\n"cash":{row[4]},\n"blooncounts":"{row[5]}"\n'
     )
     if row == data2[len(data2) - 1]:
         f.write("}\n")

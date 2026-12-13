@@ -35,8 +35,8 @@ app.get("/", function (req, res) {
     res.sendFile(path.join(__dirname, "public/html/home.html"));
 });
 
-app.listen(8888, () =>
+app.listen(5000, () =>
     console.log(
-        "Server is running on Port 8888, visit http://localhost:8888/ or http://127.0.0.1:8888 to access your website",
+        "Server is running on Port 8888, visit http://localhost:5000/html/home.html or http://127.0.0.1:5000/html/home.html to access your website",
     ),
 );

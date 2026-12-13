@@ -45,6 +45,8 @@ function updateLeaderboard() {
     let string = `<tr><th class="th-position">Position</th><th class="th-name">Name</th><th class="th-time">Time</th><th class="th-date">Date</th></tr>`;
     let index = 0;
 
+    const leaderboard = document.getElementById("leaderboard");
+
     for (let i = 0; i < dict.length; i++) {
         const values = dict[i].split("-");
 
@@ -70,7 +72,14 @@ function updateLeaderboard() {
         }
     }
 
-    document.getElementById("leaderboard").innerHTML = string;
+    if (index == 0) {
+        leaderboard.style = "visibility: hidden;";
+    }
+    else {
+        leaderboard.style = "visibility: visible;";
+    }
+
+    leaderboard.innerHTML = string;
     // <p><strong>${i + 1}. ${values[0]}</strong><br>Time: ${timeFormat(parseFloat(values[1]))}<br>Date: ${values[2]} (${timeAgo(values[2])})</p>
 }
 

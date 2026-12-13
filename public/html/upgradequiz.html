@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="See if you can correctly name every upgrade in BTD6!" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <meta
             http-equiv="Content-Security-Policy"
@@ -17,16 +18,17 @@
         <div class="overlay" id="overlay"></div>
         <main>
             <nav class="nav">
-                <ul class="navlinks">
-                    <li class="navtitle">
-                        <img src="../images/favicon.png" alt="Bloons Hub Logo" style="width: 24px; height: 24px; margin-right: 12px;">
+                <ul class="nav-title">
+                    <li><img src="../images/favicon.png" alt="Bloons Hub Logo" style="width: 20px; height: 20px; margin-right: 12px;"></li>
+                    <li class="nav-title=text">
                         <p><strong>THE BLOONS HUB</strong></p>
                     </li>
-
+                </ul>
+                    
+                <ul class="nav-links">
                     <li><a href="home.html">Home</a></li>
                     <li><a href="bloondle.html">Bloondle</a></li>
                     <li class="current">Upgrades Quiz</li>
-                    <li><a href="leaderboard.html">Leaderboard</a></li>
                 </ul>
             </nav>
 
@@ -36,7 +38,7 @@
             </div>
 
             <div class="textbox" id="textbox">
-                <p><strong>Type here:</strong></p>
+                <label for="input"><strong>Type here:</strong></label>
                 <button type="button" id="info-button" class="info-button">i</button>
                 <textarea id="input" name="input" rows="1" cols="50"></textarea>
                 <p id="timer"></p>
@@ -61,7 +63,7 @@
                 <form id="submitTime">
                     <h4 id="form-title">Submit Your Score</h4>
 
-                    <label for="username" id="form-label">Username:</label>
+                    <label for="form-username" id="form-label">Username:</label>
                     <input type="text" id="form-username" name="username" required>
                     <input type="text" id="form-score" name="score" style="visibility: hidden;">
                     <input type="text" id="form-date" name="date" style="visibility: hidden;">

@@ -1,6 +1,6 @@
 // get data from the backend
 
-fetch("../json/cardData.json")
+fetch("../json/homeData.json")
     .then(function (response) {
         return response.json();
     })
@@ -14,13 +14,13 @@ fetch("../json/cardData.json")
 function appendData(data) {
     let string = "";
 
-    data.forEach(({name, image, hyperlink, alt, about, buttontext, language} = rows) => {
+    data.forEach(({name, hyperlink, about, image, alt} = rows) => {
         string += `
             <div class="card">
             <img class="card-image" src="${image}" alt="${alt}"/>
             <h1 class="card-name">${name}</h1>
             <p class="card-about">${about}</p>
-            <a class="card-link" href="${hyperlink}"><button class="btn">${buttontext}</button></a>
+            <a class="card-link" href="${hyperlink}"><button class="btn">Play</button></a>
             </div>
         `;
     });
