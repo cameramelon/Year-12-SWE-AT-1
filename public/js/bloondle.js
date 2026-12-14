@@ -189,7 +189,7 @@ function hearts() {
         redoverlay.style = "animation: fadeIn 0.4s ease-out forwards;"
 
         const YOUDIED = document.getElementById("YOUDIED");
-        YOUDIED.style = "animation: fadeIn 0.4s ease-out forwards; width: 75%; max-width: 500px; height: 50%; margin-inline: auto; visibility: visible; height: auto; max-height: 50%; flex-shrink: 0;";
+        YOUDIED.style = "animation: fadeIn 0.4s ease-out forwards; width: 75%; max-width: 300px; height: 50%; margin-inline: auto; visibility: visible; height: auto; max-height: 50%; flex-shrink: 0;";
 
         const deathscreen = document.getElementById("deathscreen");
         deathscreen.style = "animation: fadeIn 0.8s ease-out forwards; pointer-events: auto;";
